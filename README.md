@@ -80,11 +80,19 @@ and mode-specific queries).
 
 ## Deploying Beyond Your Machine
 
-Easiest options for a live link:
-- **Streamlit Community Cloud** (free tier) — push this repo to GitHub, connect it, set `OPENAI_API_KEY`
+📘 **See [`DEPLOYMENT.md`](DEPLOYMENT.md) for a complete step-by-step guide** covering:
+1. Getting an OpenAI API key
+2. Creating a GitHub account and pushing this code
+3. Deploying both the web app and WhatsApp bot on **Render** (one click via the included `render.yaml`
+   blueprint — free tier)
+4. Connecting the deployed WhatsApp bot to Twilio
+
+Other options if you prefer a different host later:
+- **Streamlit Community Cloud** (free, web app only) — push to GitHub, connect it, set `OPENAI_API_KEY`
   as a secret, deploy.
-- **Render / Railway** — deploy as a simple Python web service with the same `requirements.txt` and start
-  command `streamlit run app/app.py --server.port $PORT --server.address 0.0.0.0`.
+- **Railway** — same idea as Render; import the repo, set the start command per service
+  (`streamlit run app.py --server.port $PORT --server.address 0.0.0.0` for the web app,
+  `gunicorn bot:app` for the WhatsApp bot), add `OPENAI_API_KEY` as an environment variable.
 
 ## Next Steps (see full plan for details)
 
