@@ -1,0 +1,41 @@
+# Render "Blueprint" — deploys BOTH the web chat app and the WhatsApp bot
+# from this single repo as two separate services.
+#
+# How to use:
+# 1. Push this repo to GitHub (see root README.md "Deploying to Render" section).
+# 2. In Render (https://render.com), click "New +" → "Blueprint", connect this GitHub repo.
+# 3. Render will detect this render.yaml and offer to create both services below.
+# 4. After creation, set the OPENAI_API_KEY secret on each service (see README for how).
+
+services:
+  # --- Web Chat App (Streamlit) ---
+  - type: web
+    name: deekobby-ai-webapp
+    env: python
+    plan: free
+    rootDir: app
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false          # set manually in Render dashboard (kept secret, not stored in repo)
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: OPENAI_TEMPERATURE
+        value: "0.4"
+
+  # --- WhatsApp Bot (Flask + Twilio) ---
+  - type: web
+    name: deekobby-ai-whatsapp-bot
+    env: python
+    plan: free
+    rootDir: whatsapp_bot
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn bot:app
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: OPENAI_TEMPERATURE
+        value: "0.4"
